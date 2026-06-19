@@ -1,0 +1,478 @@
+[
+  {
+    "topic": "Tokenization",
+    "slug": "tokenization",
+    "color": "blue",
+    "labs": [
+      {
+        "filename": "01_nlp.py",
+        "description": "Tokenization using REgex",
+        "imports": [
+          "import re"
+        ],
+        "functions": [
+          "tokenize_text"
+        ],
+        "code": "#Tokenization using REgex\n\nimport re\n\ndef tokenize_text(text):\n    print(\"Sentence Tokenization\")\n    sentences=re.split(r'[,!?]',text)\n    sentences=[s.strip() for s in sentences if s.strip()]\n    for i,s in enumerate(sentences,1):\n        print(f\"Sentence {i}: {s}\")\n\n    print(\"\\nWord Tokenization: \")\n    words=re.findall(r'\\w+',text)\n    print(words)\n\nif __name__==\"__main__\":\n    print(\"Tokenization Program\")\n    user_text=input(\"Enter Text: \")\n    tokenize_text(user_text)\n"
+      },
+      {
+        "filename": "02_nltk.py",
+        "description": "Tokenization using NLTK",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize, sent_tokenize"
+        ],
+        "functions": [
+          "tokenize_text"
+        ],
+        "code": "#Tokenization using NLTK\n\nimport nltk\nfrom nltk.tokenize import word_tokenize, sent_tokenize\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\n\ndef tokenize_text(text):\n    print(\"\\nSentence Tokenization\")\n    for i, s in enumerate(sent_tokenize(text), 1):\n        print(f\"Sentence {i}: {s}\")\n\n    print(\"\\nWord Tokenization\")\n    print(word_tokenize(text))\n\nif __name__==\"__main__\":\n    user_text=input(\"Enter Text:\")\n    tokenize_text(user_text)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Stopwords",
+    "slug": "stopwords",
+    "color": "green",
+    "labs": [
+      {
+        "filename": "03_stopwords.py",
+        "description": "stop word removal using RE",
+        "imports": [
+          "import re"
+        ],
+        "functions": [
+          "remove_stopwords"
+        ],
+        "code": "#stop word removal using RE\nimport re\n\n#stopword list\nstopwords=[\"is\",\"am\",\"the\",\"a\",\"an\",\"in\",\"on\",\"at\",\"and\",\n           \"or\",\"but\",\"to\",\"of\",\"for\",\"with\",\"this\",\"that\"]\n\ndef remove_stopwords(text):\n    #convert to lowercase\n    text=text.lower()\n\n    #extract words using regex\n    words=re.findall(r\"\\b\\w+\\b\",text)\n\n    #remove stopwords\n    filtered_words=[]\n    for w in words:\n        if w not in stopwords:\n            filtered_words.append(w)\n\n    return filtered_words\n\nif __name__ == \"__main__\":\n    sentence=input(\"Enter a sentence: \")\n    result=remove_stopwords(sentence)\n    print(\"\\nAfter stopword removal: \")\n    print(result)\n"
+      },
+      {
+        "filename": "04_nltk.py",
+        "description": "stopword removal using nltk",
+        "imports": [
+          "import nltk",
+          "from nltk.corpus import stopwords",
+          "from nltk.tokenize import word_tokenize"
+        ],
+        "functions": [
+          "rem_stopwords"
+        ],
+        "code": "# stopword removal using nltk\n\nimport nltk\nfrom nltk.corpus import stopwords\nfrom nltk.tokenize import word_tokenize\n\nnltk.download(\"punkt\")\nnltk.download(\"punkt_tab\")\nnltk.download(\"stopwords\")\n\ndef rem_stopwords(text):\n    #tokenize into words\n    words=word_tokenize(text)\n\n    #load english stopwords\n    stop_words=set(stopwords.words(\"english\"))\n\n    #remove stopwords\n    filtered_words=[w for w in words if w.lower() not in stop_words]\n\n    return filtered_words\n\nif __name__ == \"__main__\":\n    sentence=input(\"Enter a sentence: \")\n    result=rem_stopwords(sentence)\n    print(\"After stopword removal: \")\n    print(result)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Stemming",
+    "slug": "stemming",
+    "color": "yellow",
+    "labs": [
+      {
+        "filename": "05_stemming.py",
+        "description": "stemming",
+        "imports": [
+          "from nltk.stem import PorterStemmer",
+          "from nltk.stem import SnowballStemmer",
+          "from nltk.stem import LancasterStemmer"
+        ],
+        "functions": [],
+        "code": "#stemming\n\nwords=[\"beauty\", \"beautiful\", \"beautify\", \"beautician\",\"running\", \"runner\", \"run\"]\n\n#porter stemmer\nfrom nltk.stem import PorterStemmer\n\nst1=PorterStemmer()\nprint(\"Porter Stemmer Results: \")\nfor w in words:\n    print(w,\"->\",st1.stem(w))\n\n#snowball stemmer\nfrom nltk.stem import SnowballStemmer\n\nst2=SnowballStemmer(\"english\")\nprint(\"\\nSnowball Stemmer Results: \")\nfor w in words:\n    print(w,\"->\",st2.stem(w))\n\n#lancaster stemmer\nfrom nltk.stem import LancasterStemmer\n\nst3=LancasterStemmer()\nprint(\"\\nLancaster Stemmer Results: \")\nfor w in words:\n    print(w,\"->\",st3.stem(w))\n"
+      },
+      {
+        "filename": "06_stemming.py",
+        "description": "stemming using porter stemmer with user input",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.stem import PorterStemmer"
+        ],
+        "functions": [
+          "port_stem"
+        ],
+        "code": "#stemming using porter stemmer with user input\nimport nltk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.stem import PorterStemmer\n\nnltk.download(\"punkt\")\nnltk.download(\"punkt_tab\")\n\nst=PorterStemmer()\n\ndef port_stem(text):\n    #tokenize\n    words=word_tokenize(text)\n    print(\"\\nstemming words\")\n    for w in words:\n        print(w,\"->\",st.stem(w))\n\nif __name__ == \"__main__\":\n    print(\"Porter Stemmer\")\n    sentence=input(\"Enter a sentence: \")\n    port_stem(sentence)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Lemmatization",
+    "slug": "lemmatization",
+    "color": "purple",
+    "labs": [
+      {
+        "filename": "07_lemma.py",
+        "description": "lemmatization]",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.stem import WordNetLemmatizer"
+        ],
+        "functions": [
+          "lem_text"
+        ],
+        "code": "#lemmatization]\n\nimport nltk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.stem import WordNetLemmatizer\n\nnltk.download(\"punkt\")\nnltk.download(\"punkt_tab\")\nnltk.download(\"wordnet\")\n\nlemmatizer=WordNetLemmatizer()\ndef lem_text(text):\n    #tokenization\n    words=word_tokenize(text)\n    print(\"\\nOriginal Words: \")\n    print(words)\n    print(\"\\nLemmatized Words: \")\n    for w in words:\n        lemma=lemmatizer.lemmatize(w)\n        print(w,\"->\", lemma)\n\nif __name__==\"__main__\":\n    text=input(\"Enter a sentence: \")\n    lem_text(text)\n"
+      },
+      {
+        "filename": "08_lemma_pos.py",
+        "description": "lemmatization + POS tagging",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.stem import WordNetLemmatizer",
+          "from nltk.corpus import wordnet"
+        ],
+        "functions": [
+          "get_wordnet_pos",
+          "lem_text"
+        ],
+        "code": "#lemmatization + POS tagging\n\nimport nltk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.stem import WordNetLemmatizer\nfrom nltk.corpus import wordnet\n\nnltk.download(\"punkt\")\nnltk.download(\"punkt_tab\")\nnltk.download(\"wordnet\")\nnltk.download(\"averaged_perceptron_tagger\")\nnltk.download(\"averaged_perceptron_tagger_eng\")\n\nlemmatizer=WordNetLemmatizer()\n#convert NLTK POS to wordNet POS tag\ndef get_wordnet_pos(tag):\n    if tag.startswith('J'):\n        return wordnet.ADJ\n    elif tag.startswith('V'):\n        return wordnet.VERB\n    elif tag.startswith('R'):\n        return wordnet.ADV\n    else:\n        return wordnet.NOUN\n\ndef lem_text(text):\n    #tokenize\n    words=word_tokenize(text)\n\n    #POS tagging\n    pos_tags=nltk.pos_tag(words)\n    print(\"\\nLemmatized Words: \")\n    for w,t in pos_tags:\n        wn_tag=get_wordnet_pos(t)\n        lemma=lemmatizer.lemmatize(w,pos=wn_tag)\n        print(w,\"->\",lemma)\n\nif __name__==\"__main__\":\n    text=input(\"Enter a sentence: \")\n    lem_text(text)\n"
+      }
+    ]
+  },
+  {
+    "topic": "N-Grams",
+    "slug": "ngrams",
+    "color": "orange",
+    "labs": [
+      {
+        "filename": "09_ngrams.py",
+        "description": "N-gram model",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.util import ngrams",
+          "from collections import Counter"
+        ],
+        "functions": [
+          "ngram_model"
+        ],
+        "code": "# N-gram model\nimport nltk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.util import ngrams\nfrom collections import Counter\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\n\n# function to generate ngrams and probabilities\ndef ngram_model(text,n):\n    tokens=word_tokenize(text.lower())\n\n    #generate ngrams\n    ngram_list=list(ngrams(tokens,n))\n\n    print(\"Generated ngrams :\")\n    for g in ngram_list:\n        print(g)\n\n    #frequency count\n    counts=Counter(ngram_list)\n    total=sum(counts.values())\n\n    print(\"ngram probability: \")\n    for gram in counts:\n        print(gram,\": \",round(counts[gram]/total,3))\n\n    return ngram_list\n        \n\nif __name__==\"__main__\":\n    text=\"Spinosaurus was a large dinosaur that lived in river habitats and swampy areas, where it hunted fish prey in the water\"\n    n=2\n    ngram_list=ngram_model(text,n)\n"
+      },
+      {
+        "filename": "10_bigrams.py",
+        "description": "N-gram model to predict the next word",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.util import ngrams"
+        ],
+        "functions": [
+          "build_ngrams",
+          "pred_nxt_word"
+        ],
+        "code": "# N-gram model to predict the next word\n\nimport nltk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.util import ngrams\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\n\n# create bigrams\ndef build_ngrams(text):\n    words=word_tokenize(text.lower())\n\n    bigrams=list(ngrams(words,2))\n    return bigrams\n\n# predict nextr word\ndef pred_nxt_word(bigrams,word):\n    predictions=[]\n\n    for w1,w2 in bigrams:\n        if w1==word.lower():\n            predictions.append(w2)\n\n    if predictions:\n        return predictions\n    else:\n        return(\"No prediction found\")\n\nif __name__==\"__main__\":\n    text=\"Spinosaurus hunted fish in river habitats, and in river habitats it hunted fish using its long snout. Because it hunted fish so often, Spinosaurus became well adapted to river habitats.\"\n    bigrams=build_ngrams(text)\n    print(bigrams)\n    word=input(\"Enter a word: \")\n    result=pred_nxt_word(bigrams,word)\n    print(\"Possible next word: \",result)\n"
+      }
+    ]
+  },
+  {
+    "topic": "POS Tagging",
+    "slug": "pos-tagging",
+    "color": "pink",
+    "labs": [
+      {
+        "filename": "11_posTagging.py",
+        "description": "pos tagging",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize"
+        ],
+        "functions": [
+          "pos_tagging"
+        ],
+        "code": "# pos tagging\n\nimport nltk\nfrom nltk.tokenize import word_tokenize\n\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\nnltk.download('averaged_perceptron_tagger_eng')\n\ndef pos_tagging(sentence):\n    #tokenization\n    words=word_tokenize(sentence)\n\n    #pos tagging\n    pos_tags=nltk.pos_tag(words)\n    return pos_tags\n\nif __name__==\"__main__\":\n    sentence=input(\"Enter a sentence: \")\n    tags=pos_tagging(sentence)\n    print(\"POS tags: \")\n    for word,tag in tags:\n        print(word,\"->\",tag)\n        \n"
+      },
+      {
+        "filename": "12_posSentenceAnalzye.py",
+        "description": "",
+        "imports": [
+          "import nltk"
+        ],
+        "functions": [
+          "analyze_sentence"
+        ],
+        "code": "\nimport nltk\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\nnltk.download('averaged_perceptron_tagger_eng')\n\ndef analyze_sentence(sent):\n    words=nltk.word_tokenize(sent)\n    tags=nltk.pos_tag(words)\n\n    nouns=[]\n    verbs=[]\n    adjectives=[]\n    adverbs=[]\n\n    for word,tag in tags:\n        if tag.startswith(\"NN\"):\n            nouns.append(word)\n        elif tag.startswith(\"VB\"):\n            verbs.append(word)\n        elif tag.startswith(\"JJ\"):\n            adjectives.append(word)\n        elif tag.startswith(\"RB\"):\n            adverbs.append(word)\n\n    print(\"POS tags: \")\n    print(\"nouns: \",nouns)\n    print(\"verbs: \",verbs)\n    print(\"adjectives: \",adjectives)\n    print(\"adverbs: \",adverbs)\n\n    print(\"count summary \")\n    print(\"nouns: \",len(nouns))\n    print(\"verbs: \",len(verbs))\n    print(\"adjectives: \",len(adjectives))\n    print(\"adverbs: \",len(adverbs))\n\nif __name__==\"__main__\":\n    sentence=input(\"Enter a sentence: \")\n    analyze_sentence(sentence)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Named Entity Recognition",
+    "slug": "ner",
+    "color": "red",
+    "labs": [
+      {
+        "filename": "13_NER.py",
+        "description": "named entity recognition",
+        "imports": [
+          "import nltk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.tag import pos_tag",
+          "from nltk.chunk import ne_chunk"
+        ],
+        "functions": [],
+        "code": "#named entity recognition\n\nimport nltk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.tag import pos_tag\nfrom nltk.chunk import ne_chunk\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\nnltk.download('averaged_perceptron_tagger_eng')\nnltk.download('maxent_ne_chunker')\nnltk.download('maxent_ne_chunker_tab')\nnltk.download('words')\n\ntext=\", during the main event of UFC 262 in Houston, the legendary Charles Oliveira overcame a dangerous Michael Chandler to secure a second-round TKO and claim the vacant UFC Lightweight Championship.\"\n\n#step 1: tokenization\ntokens=word_tokenize(text)\nprint(\"Tokens: \",tokens)\n\n#step 2: POS tagging\ntags=pos_tag(tokens)\nprint(\"POS tags: \",tags)\n\n#step 3: NER\nner_tree=ne_chunk(tags)\nprint(\"NER tree :\")\nprint(ner_tree)\nfor s in ner_tree:\n    if hasattr(s,'label'):\n        entity=\" \".join([token for token,pos in s.leaves()])\n        print(s.label(),\": \",entity)\n\n    \n"
+      }
+    ]
+  },
+  {
+    "topic": "Bag of Words",
+    "slug": "bow",
+    "color": "teal",
+    "labs": [
+      {
+        "filename": "14_bow.py",
+        "description": "",
+        "imports": [
+          "import nltk",
+          "import numpy as np"
+        ],
+        "functions": [
+          "bow_vector"
+        ],
+        "code": "import nltk\nimport numpy as np\n\nnltk.download('punkt')\n\ntexts = [\n    \"The mighty spinosaurus ruled the rivers\",\n    \"The armored ankylosaurus was an unstoppable defender\",\n]\n# tokenize\ntokenized=[nltk.word_tokenize(text.lower()) for text in texts]\n\n# create vocabulary\nvocab=[]\n\n# get all words in vocab\nfor sentence in tokenized:\n    for word in sentence:\n        vocab.append(word)\n\n# keep unique words\nvocab=set(vocab)\n\n# sort the vocab\nvocab = sorted(vocab)\nprint(\"Vocabulary : \", vocab)\n\n# function to create BoW vector\ndef bow_vector(tokens, vocab):\n    return [tokens.count(word) for word in vocab]\n\n# create bow vectors\nbow_vectors=[bow_vector(sentence, vocab) for sentence in tokenized]\n\nprint(\"\\nBoW Vectors: \")\nprint(np.array(bow_vectors))\n"
+      },
+      {
+        "filename": "15_bowApp.py",
+        "description": "BoW application - document keyword extractor",
+        "imports": [
+          "import nltk",
+          "from sklearn.feature_extraction.text import CountVectorizer"
+        ],
+        "functions": [],
+        "code": "# BoW application - document keyword extractor\n\nimport nltk\nfrom sklearn.feature_extraction.text import CountVectorizer\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\n\ntext=input(\"Enter document text: \")\n\nvectorizer=CountVectorizer(stop_words='english')\nbow=vectorizer.fit_transform([text])\n\nwords=vectorizer.get_feature_names_out()\ncounts=bow.toarray()[0]\n\nprint(\"word frequencies: \")\nfor w, c in zip(words, counts):\n    print(w, \":\", c)\n"
+      }
+    ]
+  },
+  {
+    "topic": "TF-IDF",
+    "slug": "tfidf",
+    "color": "indigo",
+    "labs": [
+      {
+        "filename": "16_tfidf.py",
+        "description": "TF-IDf resume matcher keyword",
+        "imports": [
+          "import nltk",
+          "from sklearn.feature_extraction.text import TfidfVectorizer"
+        ],
+        "functions": [],
+        "code": "# TF-IDf resume matcher keyword\n\nimport nltk\nfrom sklearn.feature_extraction.text import TfidfVectorizer\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\n\nresume = input(\"paste resume text\")\nvectorizer = TfidfVectorizer(stop_words='english')\ntfidf = vectorizer.fit_transform([resume])\n\nwords = vectorizer.get_feature_names_out()\nscores = tfidf.toarray()[0]\nkeywords = list(zip(words, scores))\nsorted_keywords = []\nfor w, s in keywords:\n    sorted_keywords.append((w, s))\n\nsorted_keywords.sort(reverse=True)\nprint(\"top keywords\")\nfor w, s in sorted_keywords[:5]:\n    print(w, \": \", s)\n"
+      },
+      {
+        "filename": "17_tfifd.py",
+        "description": "tf-idf",
+        "imports": [
+          "import nltk",
+          "import math"
+        ],
+        "functions": [
+          "compute_tf",
+          "compute_idf",
+          "compute_tfidf"
+        ],
+        "code": "# tf-idf\nimport nltk\nimport math\n\nnltk.download('punkt')\n\n# input documents\ntexts = [\n    \"The cat sat on the mat\",\n    \"The dog sat on the log\"\n]\n\n# tokenize\ntokenized = [nltk.word_tokenize(text.lower()) for text in texts]\nprint(\"Tokenized texts:\", tokenized)\n\n# create vocabulary\nvocab = sorted(set(word for doc in tokenized for word in doc))\nprint(\"Vocabulary:\", vocab)\n\n# compute tf\ndef compute_tf(doc, vocab):\n    tf = []\n    for word in vocab:\n        count = 0\n        for w in doc:\n            if w == word:\n                count += 1\n        tf.append(count)\n    return tf\n\n# compute idf\ndef compute_idf(vocab, docs):\n    idf = []\n    n = len(docs)\n    for word in vocab:\n        df = 0\n        for doc in docs:\n            if word in doc:\n                df += 1\n        print(f\"Word: {word}, DF: {df}\")\n        value = math.log(n / (1 + df)) + 1\n        idf.append(value)\n    return idf\n\n# compute tf-idf\ndef compute_tfidf(tf, idf):\n    return [tf[i] * idf[i] for i in range(len(tf))]\n\n# execute\nidf_values = compute_idf(vocab, tokenized)\nprint(\"\\nIDF values:\", idf_values)\n\nfinal_tfidf = []\nfor doc in tokenized:\n    tf = compute_tf(doc, vocab)\n    print(\"\\nTF for document:\", tf)\n\n    tfidf = compute_tfidf(tf, idf_values)\n    print(\"TF-IDF for document:\", tfidf)\n\n    final_tfidf.append(tfidf)\n\nprint(\"\\nFinal TF-IDF vectors:\")\nfor vec in final_tfidf:\n    print(vec)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Cosine Similarity",
+    "slug": "cosine",
+    "color": "cyan",
+    "labs": [
+      {
+        "filename": "18_cosine.py",
+        "description": "cosine similarity",
+        "imports": [
+          "from sklearn.feature_extraction.text import CountVectorizer",
+          "from sklearn.metrics.pairwise import cosine_similarity"
+        ],
+        "functions": [],
+        "code": "# cosine similarity\n\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\n\ndocuments=[\n    \"I love machine learning and NLP\",\n    \"Machine learning and NLP are great\"\n    ]\n\n# bow matrix\nvectorizer=CountVectorizer()\nbow_matrix=vectorizer.fit_transform(documents)\n\n# calculate similarity\nsimilarity=cosine_similarity(bow_matrix)\n\nprint(\"Similarity Matrix: \")\nprint(similarity)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Word2Vec",
+    "slug": "word2vec",
+    "color": "emerald",
+    "labs": [
+      {
+        "filename": "19_word2vec.py",
+        "description": "word2vec word embeddings",
+        "imports": [
+          "from gensim.models import Word2Vec",
+          "from nltk.tokenize import word_tokenize",
+          "import nltk"
+        ],
+        "functions": [],
+        "code": "# word2vec word embeddings\n\nfrom gensim.models import Word2Vec\nfrom nltk.tokenize import word_tokenize\nimport nltk\n\n# sample datasets\nsentences = [\n    \"Word2Vec is a popular NLP technique\",\n    \"NLP stands for Natural Language Processing\",\n    \"Word embeddings capture semantic meanings\",\n    \"Machine learning is widely used in NLP\",\n    \"Deep learning improves NLP models\",\n    \"Text preprocessing is an important step in NLP\",\n    \"Tokenization splits text into words or sentences\",\n    \"Stopwords are commonly removed in NLP tasks\",\n    \"Neural networks help in understanding language patterns\",\n    \"Transformers have revolutionized modern NLP\"\n]\n\ntokenized = [word_tokenize(s.lower()) for s in sentences]\n\n# train model\nmodel = Word2Vec(tokenized, vector_size=100, window=4, min_count=1)\n\n# test\nword = \"nlp\"\n\nif word in model.wv:\n    print(f\"Similar words to '{word}': \")\n    for w, score in model.wv.most_similar(word, topn=5):\n        print(f\"{w} -> {round(score, 3)}\")\nelse:\n    print(\"word not found\")\n"
+      },
+      {
+        "filename": "20_WORD2VECgRAPHICAL.py",
+        "description": "Word2Vec Graphical Representation",
+        "imports": [
+          "import nltk",
+          "from gensim.models import Word2Vec",
+          "from nltk.tokenize import word_tokenize",
+          "from sklearn.decomposition import PCA",
+          "import matplotlib.pyplot as plt"
+        ],
+        "functions": [],
+        "code": "#Word2Vec Graphical Representation\n\nimport nltk\nfrom gensim.models import Word2Vec\nfrom nltk.tokenize import word_tokenize\nfrom sklearn.decomposition import PCA\nimport matplotlib.pyplot as plt\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\n\nsentences=[\n    \"king is male ruler\",\n    \"queen is female ruler\",\n    \"man is a male\",\n    \"woman is a female\",\n    \"prince is the son of a king\",\n    \"princess is the daughter of a queen\",\n    \"boy is a young male\",\n    \"girl is a young female\",\n    \"king and queen rule the kingdom\",\n    \"prince and princess are royal children\"\n]\n\n# tokenization\ntokenized=[word_tokenize(s.lower()) for s in sentence]\n\n# training\nmodel=Word2Vec(tokenized,vector_size=50,window=3,min_count=1,sg=1,epochs=200)\n\n# words to visualize\nwords=[\"king\",\"queen\",\"man\",\"woman\",\"boy\",\"girl\",\"prince\",\"princess\"]\n\n# vectors\nvectors=[model.wv[word] for word in words]\n\n# reduce to 2D\npca=PCA(n_components=2)\nresult=pca.fit_transform(vectors)\n\n# plot\nplt.figure()\nfor i,word in enumerate(words):\n    x,y=result[i]\n    plt.scatter(x,y)\n    plt.text(x+0.01,y+0.01,word)\n\nplt.title(\"Word2Vec Visualization\") \nplt.show()\n\n"
+      }
+    ]
+  },
+  {
+    "topic": "GloVe",
+    "slug": "glove",
+    "color": "violet",
+    "labs": [
+      {
+        "filename": "21_glove.py",
+        "description": "Glove Global Vectors",
+        "imports": [
+          "import numpy as np"
+        ],
+        "functions": [],
+        "code": "# Glove Global Vectors\n\nimport numpy as np\n# load glove\nglove={}\nwith open(r\"D:\\NLP 2545\\glove.6B.100d.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        values=line.split()\n        glove[values[0]]=np.array(values[1:],dtype=float)\n\n\n# similarity between two words\nw1,w2=\"king\",\"queen\"\nv1,v2=glove[w1],glove[w2]\nsimilarity=np.dot(v1,v2)/(np.linalg.norm(v1)*np.linalg.norm(v2))\n\nprint(f\"similarity between {w1} and {w2}= \",round(similarity,3))\n\n#analogy mapping (king-man+woman=?)\nresult=glove[\"king\"]-glove[\"man\"]+glove[\"woman\"]\n\nwords=[\"king\",\"queen\",\"man\",\"woman\",\"prince\",\"princess\"]\nbest_word=\"\"\nbest_score=-1\n\nfor w in words:\n    if w in [\"king\",\"man\",\"woman\"]:\n        continue\n\n    v=glove[w]\n    score=np.dot(result,v)/(np.linalg.norm(result)*np.linalg.norm(v))\n\n    if score>best_score:\n        best_score=score\n        best_word=w\n\nprint(\"king - man + woman= \",best_word)\n"
+      },
+      {
+        "filename": "21_gloveGraphical.py",
+        "description": "GLOVE GRAPHICAL REPRESENTATION",
+        "imports": [
+          "import numpy as np",
+          "import matplotlib.pyplot as plt",
+          "from sklearn.decomposition import PCA"
+        ],
+        "functions": [],
+        "code": "#GLOVE GRAPHICAL REPRESENTATION\n\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.decomposition import PCA\n\nwords=[\"king\",\"queen\",\"man\",\"woman\",\"boy\",\"girl\",\"prince\",\"princess\"]\n\nglove={}\nwith open(\"glove.6B.100d.txt\",encoding=\"utf-8\")as f:\n    for line in f:\n        values=line.split()\n        word=values[0]\n\n        if word in words:\n            glove[word]=np.array(values[1:],dtype=float)\n\n#vectors\nvectors=[glove[w] for w in words]\n\n#reduce to 2d\npca=PCA(n_components=2)\nresult=pca.fit_transform(vectors)\n\n#plot\nplt.figure()\n\nfor i,word in enumerate(words):\n    x,y=result[i]\n    plt.scatter(x,y)\n    plt.text(x+0.01,y+0.01,word)\n\nplt.title(\"glove word embeddings 2d representation\")\nplt.xlabel(\"X\")\nplt.ylabel(\"Y\")\n\nplt.show()\n"
+      }
+    ]
+  },
+  {
+    "topic": "Word Sense Disambiguation",
+    "slug": "wsd",
+    "color": "amber",
+    "labs": [
+      {
+        "filename": "22_wbdLesk.py",
+        "description": "word sense disambiguity (WBD) using lesk",
+        "imports": [
+          "import nltk",
+          "from nltk.wsd import lesk",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.corpus import wordnet"
+        ],
+        "functions": [],
+        "code": "# word sense disambiguity (WBD) using lesk\n\nimport nltk\n\nfrom nltk.wsd import lesk\nfrom nltk.tokenize import word_tokenize\nfrom nltk.corpus import wordnet\n\nnltk.download('punkt')\nnltk.download('punkt_tab')\nnltk.download('wordnet')\n\n#sentence=\"she sat on the river bank and enjoyed the view\"\nsentence=\"i went to the bank to deposit money\"\n# target word\nword=\"bank\"\n\n# tokenization\ntokens=word_tokenize(sentence)\n\n# apply lesk algorithm\nsense=lesk(tokens,word)\n\n# print result\nprint(\"word: \",word)\nprint(\"meaning: \",sense.definition())\n\n# example sentences for that sense\nprint(\"\\n Example usage: \")\nfor ex in sense.examples():\n    print(\"* \",ex)\n"
+      },
+      {
+        "filename": "23_wsd.py",
+        "description": "improved WSD",
+        "imports": [
+          "import nltk",
+          "from nltk.corpus import wordnet as wn",
+          "from nltk.tokenize import word_tokenize",
+          "from nltk.corpus import stopwords",
+          "from nltk.stem import WordNetLemmatizer"
+        ],
+        "functions": [
+          "context_words",
+          "lesk",
+          "wsd"
+        ],
+        "code": "# improved WSD \nimport nltk\nfrom nltk.corpus import wordnet as wn\nfrom nltk.tokenize import word_tokenize\nfrom nltk.corpus import stopwords\nfrom nltk.stem import WordNetLemmatizer\n\nnltk.download('punkt')\nnltk.download('wordnet')\nnltk.download('stopwords')\n\nlemmatizer = WordNetLemmatizer()\nstop_words = set(stopwords.words('english'))\n\ndef context_words(text):\n    return set(\n        lemmatizer.lemmatize(w)\n        for w in word_tokenize(text.lower())\n        if w.isalpha() and w not in stop_words\n    )\n\ndef lesk(word, sentence):\n    context = context_words(sentence)\n    synsets = wn.synsets(word)\n\n    if not synsets:\n        return None\n\n    best_sense = None\n    max_overlap = 0\n\n    for s in synsets:\n        text = s.definition() + \" \" + \" \".join(s.examples())\n        signature = context_words(text)\n\n        overlap = len(context & signature)\n\n        if overlap > max_overlap:\n            max_overlap = overlap\n            best_sense = s\n\n    return best_sense\n\ndef wsd(sentence, words):\n    for word in words:\n        result = lesk(word, sentence)\n        if result:\n            print(f\"{word} -> {result.name()}: {result.definition()}\")\n\n# test cases\nwsd(\"The bat flew out of the cave near the dinosaur fossils\", [\"bat\"])\nwsd(\"He used a bat to study ancient animal bones carefully\", [\"bat\"])\nwsd(\"The python slithered through the jungle like a prehistoric creature\", [\"python\"])\nwsd(\"The scientist used Python to analyze dinosaur fossil data\", [\"python\"])\nwsd(\"A crane stood near the swamp where dinosaurs once lived\", [\"crane\"])\nwsd(\"A crane was used to lift a massive dinosaur skeleton in the museum\", [\"crane\"])\nwsd(\"The seal rested on a rock near the ancient coastal habitat\", [\"seal\"])\n"
+      }
+    ]
+  },
+  {
+    "topic": "Sentiment Analysis",
+    "slug": "sentiment",
+    "color": "rose",
+    "labs": [
+      {
+        "filename": "24_sentiment.py",
+        "description": "based sentiment analysis using affective lexicon",
+        "imports": [],
+        "functions": [
+          "sentiment_analysis"
+        ],
+        "code": "# based sentiment analysis using affective lexicon\n\naffective_lexicon={\n        \"happy\":2,\n        \"good\":2,\n        \"great\":3,\n        \"excellent\":3,\n        \"love\":3,\n        \"amazing\":3,\n        \"nice\":2,\n        \"sad\":-2,\n        \"bad\":-2,\n        \"terrible\":-3,\n        \"worst\":-3,\n        \"hate\":-3,\n        \"poor\":-2,\n        \"awful\":-3\n    }\n\ndef sentiment_analysis(text):\n    words=text.lower().split()\n    score=0\n\n    for word in words:\n        word=word.strip(\".,!?\")\n        if word in affective_lexicon:\n            score+=affective_lexicon[word]\n\n\n    if score>0:\n        sentiment=\"positive\"\n    elif score<0:\n        sentiment=\"negative\"\n    else:\n        sentiment=\"neutral\"\n    return score,sentiment\n\ntext=input(\"Enter a sentence: \")\nscore,sentiment=sentiment_analysis(text)\nprint(\"Sentiment score: \",score)\nprint(\"Sentiment: \",sentiment)\n"
+      },
+      {
+        "filename": "25_sentiVeda.py",
+        "description": "",
+        "imports": [
+          "import nltk",
+          "from nltk.sentiment.vader import SentimentIntensityAnalyzer"
+        ],
+        "functions": [],
+        "code": "import nltk\nfrom nltk.sentiment.vader import SentimentIntensityAnalyzer\n\nnltk.download('vader_lexicon')\nanalyzer=SentimentIntensityAnalyzer()\ntext=input(\"enter a sentence: \")\nscores=analyzer.polarity_scores(text)\nprint(\"Sentiment Scores:\",scores)\n\nif scores['compound']>=0.05:\n    print(\"Overall sentiment: positive\")\nelif scores['compound']<=0.05:\n    print(\"Overall sentiment: negative\")\nelse:\n    print(\"Overall sentiment: neutral\")\n"
+      },
+      {
+        "filename": "26_sentiAspect.py",
+        "description": "",
+        "imports": [],
+        "functions": [
+          "sentiment_analysis"
+        ],
+        "code": "aspect = {\n    \"food\": [\"food\", \"meal\", \"pizza\", \"burger\", \"taste\"],\n    \"service\": [\"service\", \"staff\", \"waiter\", \"support\"],\n    \"price\": [\"price\", \"cost\", \"expensive\", \"value\", \"cheap\"],\n    \"ambience\": [\"ambience\", \"atmosphere\", \"music\", \"lighting\", \"environment\"]\n}\n\naffective_lexicon = {\n    \"happy\": 2.\n    \"good\": 2,\n    \"great\": 3,\n    \"excellent\": 3,\n    \"love\": 3,\n    \"amazing\": 3,\n    \"nice\": 2,\n    \"sad\": -2,\n    \"bad\": -2,\n    \"terrible\": -3,\n    \"worst\": -3,\n    \"hate\": -3,\n    \"poor\": -2,\n    \"awful\": -3,\n    \"expensive\": -2,\n    \"cheap\": 1,\n    \"value\": 2\n}\n\ndef sentiment_analysis(text):\n    words = text.lower().split()\n    aspect_scores = {}\n\n    for aspects, keywords in aspect.items():\n        score = 0\n\n        for i, word in enumerate(words):\n            word = word.strip(\".,!?\")\n\n            if word in keywords:\n                for j in range(max(0, i-2), min(len(words), i+3)):\n                    nearby_word = words[j].strip(\".,!?\")\n\n                    if nearby_word in affective_lexicon:\n                        score += affective_lexicon[nearby_word]\n\n        if score > 0:\n            sentiment = \"positive\"\n        elif score < 0:\n            sentiment = \"negative\"\n        else:\n            sentiment = \"neutral\"\n\n        aspect_scores[aspects] = { \n            \"score\": score,\n            \"sentiment\": sentiment\n        }\n    return aspect_scores   \n\n\ntext = input(\"Enter a review for restaurant: \")\nresult = sentiment_analysis(text)\n\nprint(\"\\nAspect based sentiment analysis results:\")\nfor asp, res in result.items():   \n    print(f\"{asp.capitalize()}: Score = {res['score']}, Sentiment = {res['sentiment']}\")\n"
+      }
+    ]
+  },
+  {
+    "topic": "Text Classification",
+    "slug": "text-classification",
+    "color": "lime",
+    "labs": [
+      {
+        "filename": "27_textClassification.py",
+        "description": "",
+        "imports": [
+          "import pandas as pd",
+          "from sklearn.feature_extraction.text import CountVectorizer",
+          "from sklearn.model_selection import train_test_split",
+          "from sklearn.naive_bayes import MultinomialNB",
+          "from sklearn.metrics import accuracy_score"
+        ],
+        "functions": [],
+        "code": "import pandas as pd\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.metrics import accuracy_score\n\n#Dataset\ndata = pd.read_csv(\"spam.csv\",encoding='latin-1')\n\n#Columns\ndata = data[['v1','v2']]\ndata.columns = ['label','text']\n\ndata['label'] = data['label'].map({'ham':0,'spam':1})\n\n#Convert text to vectors\nvectorizer = CountVectorizer()\nx= vectorizer.fit_transform(data['text'])\n\ny=data['label']\n\n#Split dataset\nx_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)\nmodel = MultinomialNB()\nmodel.fit(x_train,y_train)\n\n#Predict\npredictions = model.predict(x_test)\n\n#Accuracy\nprint(\"Accuracy :\",accuracy_score(y_test,predictions))\n\n#Test\nmessage = input(\"Enter message: \")\nmessage_vector = vectorizer.transform([message])\n\nprediction = model.predict(message_vector)\n\nif prediction[0] == 1:\n      print(\"spam\")\nelse:\n    print(\"Ham\")\n"
+      },
+      {
+        "filename": "28_textClassificationLex.py",
+        "description": "",
+        "imports": [
+          "import PyPDF2",
+          "from sumy.parsers.plaintext import PlaintextParser",
+          "from sumy.nlp.tokenizers import Tokenizer",
+          "from sumy.summarizers.lex_rank import LexRankSummarizer"
+        ],
+        "functions": [],
+        "code": "import PyPDF2\nfrom sumy.parsers.plaintext import PlaintextParser\nfrom sumy.nlp.tokenizers import Tokenizer\nfrom sumy.summarizers.lex_rank import LexRankSummarizer\n\npdf_path=\"spino.pdf\"\ntext=\"\"\n\nwith open(pdf_path,\"rb\") as file:\n    reader=PyPDF2.PdfReader(file)\n\n    #iterate over every page of Pdf\n    for page in reader.pages:\n        text += page.extract_text()\n\n#parse extracted text\nparser=PlaintextParser.from_string(text,Tokenizer(\"english\"))\n\n#lexrank summarizer\nsummarizer=LexRankSummarizer()\nsummary=summarizer(parser.document,5)\n\n#print\nprint(\"pdf summary: \")\nfor sentence in summary:\n    print(sentence)\n"
+      }
+    ]
+  },
+  {
+    "topic": "Application",
+    "slug": "application",
+    "color": "sky",
+    "labs": [
+      {
+        "filename": "application.py",
+        "description": "",
+        "imports": [
+          "import tkinter as tk",
+          "from tkinter import scrolledtext",
+          "import nltk",
+          "from nltk.tokenize import word_tokenize, sent_tokenize",
+          "from nltk.corpus import stopwords, wordnet",
+          "from nltk.stem import PorterStemmer, WordNetLemmatizer"
+        ],
+        "functions": [
+          "get_wordnet_pos",
+          "tokenize_text",
+          "remove_stopwords",
+          "port_stem",
+          "lem_text"
+        ],
+        "code": "import tkinter as tk\nfrom tkinter import scrolledtext\nimport nltk\n\nfrom nltk.tokenize import word_tokenize, sent_tokenize\nfrom nltk.corpus import stopwords, wordnet\nfrom nltk.stem import PorterStemmer, WordNetLemmatizer\n\n# downloads\nnltk.download('punkt')\nnltk.download('punkt_tab')\nnltk.download('stopwords')\nnltk.download('wordnet')\nnltk.download('averaged_perceptron_tagger')\n\nst = PorterStemmer()\nlemmatizer = WordNetLemmatizer()\n\ndef get_wordnet_pos(tag):\n    if tag.startswith('J'):\n        return wordnet.ADJ\n    elif tag.startswith('V'):\n        return wordnet.VERB\n    elif tag.startswith('R'):\n        return wordnet.ADV\n    else:\n        return wordnet.NOUN\n\n\ndef tokenize_text():\n    text = entry.get(\"1.0\", tk.END)\n    output.delete(1.0, tk.END)\n\n    output.insert(tk.END, \"Sentence Tokenization\\n\")\n    for i, s in enumerate(sent_tokenize(text), 1):\n        output.insert(tk.END, f\"Sentence {i}: {s}\\n\")\n\n    output.insert(tk.END, \"\\nWord Tokenization\\n\")\n    output.insert(tk.END, str(word_tokenize(text)))\n\n\ndef remove_stopwords():\n    text = entry.get(\"1.0\", tk.END)\n    output.delete(1.0, tk.END)\n\n    words = word_tokenize(text)\n    stop_words = set(stopwords.words(\"english\"))\n\n    output.insert(tk.END, \"After Stopword Removal:\\n\")\n    for w in words:\n        if w.lower() not in stop_words:\n            output.insert(tk.END, w + \" \")\n\n\ndef port_stem():\n    text = entry.get(\"1.0\", tk.END)\n    output.delete(1.0, tk.END)\n\n    words = word_tokenize(text)\n\n    output.insert(tk.END, \"Stemming Words:\\n\")\n    for w in words:\n        output.insert(tk.END, f\"{w} -> {st.stem(w)}\\n\")\n\n\ndef lem_text():\n    text = entry.get(\"1.0\", tk.END)\n    output.delete(1.0, tk.END)\n\n    words = word_tokenize(text)\n    pos_tags = nltk.pos_tag(words)\n\n    output.insert(tk.END, \"Lemmatized Words:\\n\")\n    for w, t in pos_tags:\n        wn_tag = get_wordnet_pos(t)\n        lemma = lemmatizer.lemmatize(w, pos=wn_tag)\n        output.insert(tk.END, f\"{w} -> {lemma}\\n\")\n\n\n# GUI\nroot = tk.Tk()\nroot.title(\"NLP Programs\")\nroot.geometry(\"700x550\")\n\ntk.Label(root, text=\"Enter Sentence:\").pack(pady=5)\n\nentry = tk.Text(root, width=85, height=5)\nentry.pack(pady=10)\n\ntk.Button(root, text=\"Tokenization\", command=tokenize_text).pack(pady=4)\ntk.Button(root, text=\"Stopword Removal\", command=remove_stopwords).pack(pady=4)\ntk.Button(root, text=\"Stemming\", command=port_stem).pack(pady=4)\ntk.Button(root, text=\"Lemmatization\", command=lem_text).pack(pady=4)\n\noutput = scrolledtext.ScrolledText(root, width=85, height=25)\noutput.pack(pady=15)\n\nroot.mainloop()\n"
+      }
+    ]
+  }
+]
